@@ -119,6 +119,29 @@ test("selected publications appear on the homepage and in the CV", async ({
   );
 });
 
+test("review service records retain the supplied dates and venues", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const records = await page.locator(".service-list li").evaluateAll((items) =>
+    items.map((item) => ({
+      venue: item.querySelector("a")?.textContent?.trim(),
+      role: item.querySelector("span")?.textContent?.trim(),
+      date: item.querySelector("time")?.getAttribute("datetime"),
+    })),
+  );
+
+  for (const record of [
+    { date: "2026-10-20", venue: "TOSEM", role: "Reviewer" },
+    { date: "2026-10-15", venue: "TOSEM", role: "Reviewer" },
+    { date: "2026-07-23", venue: "TOSEM", role: "Reviewer" },
+    { date: "2026-10-20", venue: "ESWA", role: "Reviewer" },
+    { date: "2026-06-28", venue: "ICSME VERS'26", role: "Reviewer" },
+  ]) {
+    expect(records).toContainEqual(record);
+  }
+});
+
 const listHtmlFiles = async (directory = distDirectory): Promise<string[]> => {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = await Promise.all(
