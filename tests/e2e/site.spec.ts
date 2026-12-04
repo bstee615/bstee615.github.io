@@ -75,7 +75,7 @@ const baselineRoutes = [
   "/writing/webcam-mods-for-linux-background-blur-swap/",
 ] as const;
 
-test("selected preprints appear on the homepage and in the CV", async ({
+test("selected publications appear on the homepage and in the CV", async ({
   page,
 }) => {
   const titles = [
@@ -100,6 +100,23 @@ test("selected preprints appear on the homepage and in the CV", async ({
       selected.getByRole("link", { name: title, exact: true }),
     ).toBeVisible();
   }
+
+  await page.goto("/publication/agentlens/");
+  await expect(page.locator(".eyebrow")).toHaveText("NeurIPS '26");
+  await expect(
+    page.getByRole("link", { name: "NeurIPS 2026" }),
+  ).toHaveAttribute(
+    "href",
+    "https://neurips.cc/virtual/2026/loc/sydney/poster/138951",
+  );
+
+  await page.goto("/publication/unified-inline-code-editing/");
+  const links = page.locator(".text-links a");
+  await expect(links.first()).toHaveText("Visual Studio Code Blog '26");
+  await expect(links.first()).toHaveAttribute(
+    "href",
+    "https://code.visualstudio.com/blogs/2026/12/01/technical-report-building-unified-inline-code-editing-model",
+  );
 });
 
 const listHtmlFiles = async (directory = distDirectory): Promise<string[]> => {
