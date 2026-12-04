@@ -56,6 +56,17 @@ const serviceVenues = {
     title: "Empirical Software Engineering",
     url: "https://link.springer.com/journal/10664",
   },
+  eswa: {
+    name: "ESWA",
+    title: "Expert Systems with Applications",
+    url: "https://www.sciencedirect.com/journal/expert-systems-with-applications",
+  },
+  icsme26Nier: {
+    name: "ICSME VERS'26",
+    title:
+      "Visions and Emerging Results Track, IEEE International Conference on Software Maintenance and Evolution",
+    url: "https://conf.researchr.org/track/icsme-2026/icsme-2026-nier",
+  },
   svm26: {
     name: "SVM'26",
     title: "Fourth International Workshop on Software Vulnerability Management",
@@ -89,7 +100,12 @@ const serviceVenues = {
 type ServiceVenueId = keyof typeof serviceVenues;
 
 const serviceRecords = [
+  { date: "2026-10-20", venue: "tosem", role: "Reviewer" },
+  { date: "2026-10-20", venue: "eswa", role: "Reviewer" },
+  { date: "2026-10-15", venue: "tosem", role: "Reviewer" },
   { date: "2026-07-24", venue: "tosem", role: "Reviewer" },
+  { date: "2026-07-23", venue: "tosem", role: "Reviewer" },
+  { date: "2026-06-28", venue: "icsme26Nier", role: "Reviewer" },
   { date: "2026-06-22", venue: "ese", role: "Reviewer" },
   { date: "2026-04-18", venue: "svm26", role: "Program committee" },
   { date: "2026-03-30", venue: "tosem", role: "Reviewer" },

@@ -32,6 +32,8 @@ citation: >-
   Nathan Halstead, Alexandru Dima, Yu Hu, and Elsie Nallipogu. 2026. Building a Unified Inline Code Editing Model
   for GitHub Copilot. arXiv:2611.33314.
 links:
+  - label: Visual Studio Code Blog '26
+    url: https://code.visualstudio.com/blogs/2026/12/01/technical-report-building-unified-inline-code-editing-model
   - label: Paper
     url: https://arxiv.org/abs/2611.33314
 selected: true
