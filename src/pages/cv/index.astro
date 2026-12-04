@@ -33,7 +33,7 @@ const selectedPublications = publications.filter(({ data }) => {
   );
   return (
     paperVenueTypes.has(data.venueType) &&
-    (firstAuthor || data.venue.toLowerCase() !== "arxiv")
+    (data.selected || firstAuthor || data.venue.toLowerCase() !== "arxiv")
   );
 });
 const selectedPublicationIds = new Set(
