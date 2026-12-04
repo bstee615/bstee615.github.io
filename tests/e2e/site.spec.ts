@@ -75,6 +75,33 @@ const baselineRoutes = [
   "/writing/webcam-mods-for-linux-background-blur-swap/",
 ] as const;
 
+test("selected preprints appear on the homepage and in the CV", async ({
+  page,
+}) => {
+  const titles = [
+    "Building a Unified Inline Code Editing Model for GitHub Copilot",
+    "How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches",
+    "AgentLens: Revealing The Lucky Pass Problem in SWE-Agent Evaluation",
+  ];
+
+  await page.goto("/");
+  for (const title of titles) {
+    await expect(
+      page.locator("#publications").getByRole("link", { name: title }),
+    ).toBeVisible();
+  }
+
+  await page.goto("/cv/");
+  const selected = page.locator("section").filter({
+    has: page.getByRole("heading", { name: "Selected Publications" }),
+  });
+  for (const title of titles) {
+    await expect(
+      selected.getByRole("link", { name: title, exact: true }),
+    ).toBeVisible();
+  }
+});
+
 const listHtmlFiles = async (directory = distDirectory): Promise<string[]> => {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = await Promise.all(
