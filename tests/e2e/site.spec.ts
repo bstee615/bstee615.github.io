@@ -136,7 +136,7 @@ test("review service records retain the supplied dates and venues", async ({
     { date: "2026-10-15", venue: "TOSEM", role: "Reviewer" },
     { date: "2026-07-23", venue: "TOSEM", role: "Reviewer" },
     { date: "2026-10-20", venue: "ESWA", role: "Reviewer" },
-    { date: "2026-06-28", venue: "ICSME VERS'26", role: "Reviewer" },
+    { date: "2026-06-28", venue: "ICSME'26 NIER", role: "Reviewer" },
   ]) {
     expect(records).toContainEqual(record);
   }
