@@ -62,7 +62,7 @@ const serviceVenues = {
     url: "https://www.sciencedirect.com/journal/expert-systems-with-applications",
   },
   icsme26Nier: {
-    name: "ICSME VERS'26",
+    name: "ICSME'26 NIER",
     title:
       "Visions and Emerging Results Track, IEEE International Conference on Software Maintenance and Evolution",
     url: "https://conf.researchr.org/track/icsme-2026/icsme-2026-nier",
